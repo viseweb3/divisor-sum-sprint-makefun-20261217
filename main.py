@@ -13,6 +13,8 @@ _BASES = (2, 325, 9375, 28178, 450775, 9780504, 1795265022)
 
 
 def _small_primes(limit=1000):
+    # Sieve once at import; trial-dividing by these 168 primes strips every
+    # smooth factor before the expensive primality / rho machinery runs.
     sieve = bytearray(b"\x01") * (limit + 1)
     sieve[0:2] = b"\x00\x00"
     for i in range(2, int(limit ** 0.5) + 1):
@@ -134,7 +136,7 @@ def solve(data):
         return ""
     count = nums[0]
     values = nums[1 : 1 + count]
-    cache = {}
+    cache = {}  # repeated X values in one test are factored only once
     lines = []
     for v in values:
         ans = cache.get(v)
